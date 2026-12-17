@@ -156,13 +156,16 @@ body.fade-out {
 /* From Uiverse.io by kennyotsu-monochromia - https://uiverse.io/kennyotsu-monochromia/spotty-cheetah-65
    MIT License, Copyright (c) adamgiebl, adamgiebl (Adam Giebl), kennyotsu-monochromia (kennyotsu monochromia)
 */
-.mkv {
-  --hero-pattern-color: #e1e1e1;
+.design-grid-pattern {
+  --design-grid-pattern-color: #e1e1e1;
   background-color: #f3f3f3;
   background-image:
-    linear-gradient(0deg, transparent 24%, var(--hero-pattern-color) 25%, var(--hero-pattern-color) 26%, transparent 27%, transparent 74%, var(--hero-pattern-color) 75%, var(--hero-pattern-color) 76%, transparent 77%, transparent),
-    linear-gradient(90deg, transparent 24%, var(--hero-pattern-color) 25%, var(--hero-pattern-color) 26%, transparent 27%, transparent 74%, var(--hero-pattern-color) 75%, var(--hero-pattern-color) 76%, transparent 77%, transparent);
+    linear-gradient(0deg, transparent 24%, var(--design-grid-pattern-color) 25%, var(--design-grid-pattern-color) 26%, transparent 27%, transparent 74%, var(--design-grid-pattern-color) 75%, var(--design-grid-pattern-color) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, var(--design-grid-pattern-color) 25%, var(--design-grid-pattern-color) 26%, transparent 27%, transparent 74%, var(--design-grid-pattern-color) 75%, var(--design-grid-pattern-color) 76%, transparent 77%, transparent);
   background-size: 55px 55px;
+}
+
+.mkv {
   margin-top: -100px;
   padding: clamp(110px, 16vh, 170px) clamp(24px, 8vw, 160px) clamp(32px, 5vh, 60px);
   min-height: 70vh;
@@ -397,8 +400,7 @@ body.fade-out {
   padding-bottom: 30px;
   padding-top: 20px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 3 columns */
-  grid-template-rows: repeat(2, auto);   /* 2 rows */
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
   width: 100%;
 }
@@ -450,6 +452,17 @@ padding-bottom: 10px;
   border-radius: 20px;
   align-items: center;
   width: 100%;
+}
+
+.service-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  border-radius: 15px;
+  background: #e9e8e8;
+  color: #faa206;
+  font-size: 42px;
 }
 
 .services-1 {
@@ -658,7 +671,6 @@ padding-bottom: 10px;
 .hire {
   padding: 120px;
   margin: 0px;
-  background-color: #f0f0f0;
 }
 
 .hire-container{
@@ -719,31 +731,51 @@ padding-bottom: 10px;
   color: #faa206;
 }
 
-.skills-list {
-  list-style: none;
-  padding-left: 0;
-  margin-top: 15px;
+.skills-section {
+  padding: 100px 120px;
+  background-color: #f0f0f0;
 }
 
-.skills-list li {
-  position: relative;
-  padding-left: 22px;
-  margin-bottom: 10px;
-  line-height: 1.2;
-  font-family: "Montserrat";
+.skills-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-.skills-list li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: #ffa200;
-  font-size: 20px;
-  line-height: 1;
+.skills-container h2 {
+  margin: 0;
+  color: #faa206;
+  font-size: clamp(24px, 2.4vw, 36px);
+  font-weight: 700;
+  text-align: center;
 }
 
-.check-circle {
-display: none;
+.skills-table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+
+.skills-table th,
+.skills-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: clamp(13px, 1.15vw, 16px);
+  line-height: 1.45;
+  text-align: center;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.skills-table th {
+  border-bottom-color: rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+}
+
+.skills-table tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .portfolio {
@@ -911,6 +943,54 @@ display: none;
   text-align: center;
   padding:50px 20px 20px 20px;
 }
+
+.contact-section {
+  padding: 80px 20px;
+}
+
+.contact-prompt {
+  margin-top: 16px;
+  font-size: clamp(18px, 2vw, 26px);
+}
+
+.contact-section h2 {
+  margin-top: 0;
+  font-size: clamp(28px, 3vw, 42px);
+}
+
+.contact-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 36px;
+  margin-top: 28px;
+}
+
+.contact-details a {
+  color: #222;
+  text-decoration: none;
+}
+
+.contact-details a:hover {
+  color: #faa206;
+}
+
+.contact-details .contact-item {
+  margin-bottom: 0;
+}
+
+.contact-details .contact-item i {
+  color: #faa206;
+}
+
+.index-footer .footer-bot-left {
+  width: calc(65% - 10px);
+}
+
+.index-footer .footer-bot-mid {
+  width: calc(35% - 10px);
+}
+
 .footer {
   padding: 120px;
   margin: 0;
@@ -1104,7 +1184,8 @@ display: none;
   }
 
   .mkv {
-    min-height: auto;
+    min-height: 90vh;
+    min-height: 90svh;
     padding: 100px 60px 64px;
   }
 
@@ -1131,6 +1212,10 @@ display: none;
   .hire {
     padding: 80px 60px;
     border-radius: 36px;
+  }
+
+  .skills-section {
+    padding: 64px 60px;
   }
 
   .portfolio {
@@ -1617,37 +1702,20 @@ display: none;
   font-family: "PlayFairDisplay";
 } */
 
-.hire-right-bot{
-  margin-top: -17px;
+.skills-section {
+  padding: 50px 30px;
 }
 
-.skills-list li {
+.skills-table th,
+.skills-table td {
+  padding: 10px 6px;
   font-size: 13px;
-  padding: 0;
-}
-
-.skills-list li::before {
-  display: none;
 }
 
 .hire-left::before {
     width: 80vw;     /* fits mobile width */
     height: 80vw;    /* keeps circle shape */
     bottom: -35%;    /* slight adjustment for cut */
-}
-
-.check-circle {
-  width: 50px;
-  height: 50px;
-  background: #ffa200;      /* yellow circle */
-  color: #fff;              /* white check */
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 30px;
-  font-weight: bold;
-  margin: 0;
 }
 
 .portfolio{
@@ -1746,6 +1814,11 @@ display: none;
   flex-direction: column;
   width: 100%;
   padding: 0 0 0 0;
+}
+
+.index-footer .footer-bot-left,
+.index-footer .footer-bot-mid {
+  width: 100%;
 }
 
 .footer-nav-title{
@@ -1849,13 +1922,6 @@ h1{
   padding:  0 50px;
 }
 
-.hire-right-bot{
-  margin-top: 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 0px;
-}
-
 .hire-right-top{
   display: flex;
   flex-direction: column;
@@ -1869,8 +1935,7 @@ h1{
   padding-bottom: 30px;
   padding-top: 20px;
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* 3 columns */
-  grid-template-rows: repeat(2, auto);   /* 2 rows */
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
   width: 100%;
 }
@@ -1887,6 +1952,42 @@ h1{
   padding: 20px;
   margin-top: 20px;
   gap: 10px;
+}
+
+.work1-left, .work1-right,
+.work2-left, .work2-right,
+.work3-left, .work3-right,
+.work4-left, .work4-right,
+.work5-left, .work5-right {
+  align-items: center;
+  padding: 0;
+  text-align: center;
+}
+
+.work1-mid,
+.work2-mid,
+.work3-mid,
+.work4-mid,
+.work5-mid {
+  order: 1;
+  align-self: center;
+  padding: 0;
+}
+
+.work1-left,
+.work2-left,
+.work3-left,
+.work4-left,
+.work5-left {
+  order: 2;
+}
+
+.work1-right,
+.work2-right,
+.work3-right,
+.work4-right,
+.work5-right {
+  order: 3;
 }
 
 .hire-right li{
@@ -1950,10 +2051,22 @@ footer p{
   padding: 80px;
 }
 
+}
 
+.home-services .services-1-image {
+  aspect-ratio: 3 / 2;
+}
 
+.home-services .services-1-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-
+.home-services .service-image-placeholder {
+  width: 100%;
+  height: 100%;
 }
 
 

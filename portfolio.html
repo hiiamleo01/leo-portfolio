@@ -42,11 +42,22 @@
 
   </nav>
 
+  <nav class="portfolio-filter-bar" aria-label="Portfolio categories">
+    <button class="portfolio-filter" type="button" data-filter="all" aria-pressed="true">All Work</button>
+    <button class="portfolio-filter" type="button" data-filter="web" aria-label="Web" aria-pressed="false">Web</button>
+    <button class="portfolio-filter" type="button" data-filter="branding" aria-label="Branding" aria-pressed="false">Branding</button>
+    <button class="portfolio-filter" type="button" data-filter="marketing" aria-label="Marketing" aria-pressed="false">Marketing</button>
+    <button class="portfolio-filter" type="button" data-filter="motion" aria-label="Motion" aria-pressed="false">Motion</button>
+    <button class="portfolio-filter" type="button" data-filter="packaging" aria-label="Packaging" aria-pressed="false">Packaging</button>
+    <button class="portfolio-filter" type="button" data-filter="illustration" aria-label="Illustration" aria-pressed="false">Illustration</button>
+    <button class="portfolio-filter" type="button" data-filter="3d" aria-label="3D" aria-pressed="false">3D</button>
+  </nav>
+
   <div class="content">
     <!-- MKV SECTION -->
-    <section class="banners">
+    <section class="banners portfolio-filterable" id="brand-identity" data-categories="branding">
       <div class="banner-window">
-        <h1 class="top-title">Business <span class="highlights">Branding</span> </h1>
+        <h1 class="top-title">Brand <span class="highlights">Identity</span></h1>
 
         <div class="vector-title">
           <!-- <h1><span class="highlights">Branding</span></h1> -->
@@ -82,10 +93,10 @@
     </section>
 
     <!-- VECTOR GRAPICS-->
-    <section class="vector" id="vectors">
+    <section class="vector portfolio-filterable" id="digital-advertising" data-categories="marketing">
       <div class="vector-container">
         <div class="vector-title">
-          <h1><span class="highlights">Promo</span> Banners</h1>
+          <h1><span class="highlights">Digital</span> Advertising</h1>
           <p>This section features a collection of promotional banners designed for various promotions and events. Each
             piece focuses on delivering clear messaging, eye-catching visuals, and a cohesive brand identity.</p>
         </div>
@@ -119,10 +130,10 @@
 
 
   <!-- INTRO SECTION -->
-  <section class="intro" id="web-designs">
+  <section class="intro portfolio-filterable" id="web-designs" data-categories="web">
     <div class="intro-container">
       <div class="intro-left">
-        <h1>Web <span class="highlights">Designs</span></h1>
+        <h1>Web <span class="highlights">&amp; UI Design</span></h1>
       </div>
       <div class="intro-right">
         <p>
@@ -183,13 +194,12 @@
   </section>
 
   <!-- VECTOR GRAPICS-->
-  <section class="vector" id="vectors">
+  <section class="vector portfolio-filterable" id="vector-illustration" data-categories="illustration">
     <div class="vector-container">
       <div class="vector-title">
-        <h1><span class="highlights">Vector</span> Graphics</h1>
-        <p>This section showcases my web design work, focusing on clean visual design, intuitive user experiences, and
-          responsive layouts. Each project is thoughtfully crafted to ensure clarity, usability, and a seamless
-          experience across all devices.</p>
+        <h1><span class="highlights">Vector</span> Illustration</h1>
+        <p>A collection of custom vector illustrations and digital artwork created with precision, creativity, and
+          attention to detail.</p>
       </div>
 
       <!-- SLIDER -->
@@ -214,10 +224,10 @@
   </section>
 
   <!-- WORK HIRE ME-->
-  <section class="hire" id="marketing">
+  <section class="hire portfolio-filterable" id="marketing-design" data-categories="marketing">
     <div class="hire-container">
       <div class="intro-left">
-        <h1 style="color: black;"><span class="highlights">Marketing</span> Materials</h1>
+        <h1 style="color: black;"><span class="highlights">Marketing</span> Design</h1>
       </div>
       <div class="intro-right">
         <p style="color: black;">
@@ -267,10 +277,10 @@
     </div>
   </section>
 
-  <section class="vector" id="3d-design" style="background-color: #e9e8e8;">
+  <section class="vector portfolio-filterable" id="packaging-design" data-categories="packaging" style="background-color: #e9e8e8;">
     <div class="vector-container">
       <div class="vector-title">
-        <h1><span class="highlights">Packaging</span> Designs</h1>
+        <h1><span class="highlights">Packaging</span> Design</h1>
         <p> This section highlights my packaging design work and my ongoing journey in developing this specialization.
           It features concepts focused on branding, structure, and visual appeal while showcasing my continuous learning
           and improvement in creating functional and market-ready packaging designs. </p>
@@ -298,14 +308,12 @@
   </section>
 
   <!-- Design Assets-->
-  <section class="vector" id="game-assets">
+  <section class="vector portfolio-filterable" id="game-assets" data-categories="illustration motion">
     <div class="vector-container">
       <div class="vector-title">
-        <h1>Game <span class="highlights">Assests</span></h1>
-        <p>This section showcases my web design work, focusing on clean visual design, intuitive user experiences, and
-          responsive layouts. Each project is thoughtfully crafted to ensure clarity, usability, and a seamless
-          experience across all devices.
-        </p>
+        <h1>Game <span class="highlights">Assets</span></h1>
+        <p>A collection of game environments, interface elements, and visual assets designed to support engaging
+          interactive experiences.</p>
       </div>
 
       <!-- SLIDER -->
@@ -341,10 +349,10 @@
 
 
   <!-- 3D-->
-  <section class="vector" id="3d-design" style="background-color: #f0f0f0;">
+  <section class="vector portfolio-filterable" id="3d-design" data-categories="3d" style="background-color: #f0f0f0;">
     <div class="vector-container">
       <div class="vector-title">
-        <h1><span class="highlights">3D</span> Designs</h1>
+        <h1><span class="highlights">3D</span> Design</h1>
         <p>
           This section highlights my 3D work, combining strong modeling, lighting, and texturing to create visually
           engaging and immersive designs. Each project is crafted with attention to detail and visual balance.
@@ -399,13 +407,12 @@
   </section>
 
   <!-- PRINTED MATERIALS-->
-  <section class="vector" id="printed-materials">
+  <section class="vector portfolio-filterable" id="print-design" data-categories="marketing">
     <div class="vector-container">
       <div class="vector-title">
-        <h1><span class="highlights">Printed</span> Materials</h1>
-        <p>This section showcases my web design work, focusing on clean visual design, intuitive user experiences, and
-          responsive layouts. Each project is thoughtfully crafted to ensure clarity, usability, and a seamless
-          experience across all devices.
+        <h1><span class="highlights">Print</span> Design</h1>
+        <p>A selection of print-ready designs, including brochures, flyers, and promotional materials developed for
+          effective visual communication.
           <br><br><i>Click each item to preview.</i>
         </p>
       </div>
@@ -437,7 +444,7 @@
   </section>
 
   <!-- 3D-->
-  <section class="vector" id="3d-design" style="background-color: #f0f0f0;">
+  <section class="vector portfolio-filterable" id="motion-graphics" data-categories="motion" style="background-color: #f0f0f0;">
     <div class="vector-container">
       <div class="vector-title">
         <h1><span class="highlights">Motion</span> Graphics</h1>
@@ -522,7 +529,7 @@
 
         <div class="contact-item">
           <i class="fa-solid fa-phone"></i>
-          <span>+63 910 419 3180</span>
+          <span>09949159069</span>
         </div>
 
         <div class="contact-item">
@@ -566,6 +573,24 @@
 
     hamburger.addEventListener('click', () => {
       navs.forEach(nav => nav.classList.toggle('active'));
+    });
+
+    const filterButtons = document.querySelectorAll(".portfolio-filter");
+    const portfolioSections = document.querySelectorAll(".portfolio-filterable");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const selectedFilter = button.dataset.filter;
+
+        filterButtons.forEach(filterButton => {
+          filterButton.setAttribute("aria-pressed", String(filterButton === button));
+        });
+
+        portfolioSections.forEach(section => {
+          const categories = section.dataset.categories.split(/\s+/);
+          section.hidden = selectedFilter !== "all" && !categories.includes(selectedFilter);
+        });
+      });
     });
   </script>
 
