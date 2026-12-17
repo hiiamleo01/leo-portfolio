@@ -1140,6 +1140,10 @@ padding-bottom: 10px;
   transform: translateY(-3px);
 }
 
+.social-media a:hover .fa-linkedin-in {
+  color: #0a66c2;
+}
+
 .footer-bot-right {
   color: #fff;
 }
