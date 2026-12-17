@@ -291,12 +291,25 @@ body.fade-out {
 .hero-actions .services-btn {
   background: #faa206;
   border-color: #faa206;
-  color: #fff;
+  color: #000;
 }
 
 .hero-actions .services-btn:hover {
   background: #000;
   border-color: #000;
+  color: #fff;
+}
+
+.hero-actions .services-btn-yellow {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+
+.hero-actions .services-btn-yellow:hover {
+  background: #faa206;
+  border-color: #faa206;
+  color: #000;
 }
 
 /* TYPING EFFECT FOR H1 */
@@ -653,6 +666,17 @@ padding-bottom: 10px;
   font-size: 30px;
   font-weight: bold;
  }
+
+.current-role-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #faa206;
+  color: #000;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
 
 .accent-circle {
   width: 50px;

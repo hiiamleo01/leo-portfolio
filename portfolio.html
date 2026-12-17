@@ -43,14 +43,16 @@
   </nav>
 
   <nav class="portfolio-filter-bar" aria-label="Portfolio categories">
-    <button class="portfolio-filter" type="button" data-filter="all" aria-pressed="true">All Work</button>
-    <button class="portfolio-filter" type="button" data-filter="web" aria-label="Web" aria-pressed="false">Web</button>
-    <button class="portfolio-filter" type="button" data-filter="branding" aria-label="Branding" aria-pressed="false">Branding</button>
-    <button class="portfolio-filter" type="button" data-filter="marketing" aria-label="Marketing" aria-pressed="false">Marketing</button>
-    <button class="portfolio-filter" type="button" data-filter="motion" aria-label="Motion" aria-pressed="false">Motion</button>
-    <button class="portfolio-filter" type="button" data-filter="packaging" aria-label="Packaging" aria-pressed="false">Packaging</button>
-    <button class="portfolio-filter" type="button" data-filter="illustration" aria-label="Illustration" aria-pressed="false">Illustration</button>
-    <button class="portfolio-filter" type="button" data-filter="3d" aria-label="3D" aria-pressed="false">3D</button>
+    <button class="portfolio-filter" type="button" data-target="brand-identity" data-filter="all" aria-pressed="true">All Work</button>
+    <button class="portfolio-filter" type="button" data-target="web-designs" data-filter="web" aria-label="Web" aria-pressed="false">Web</button>
+    <button class="portfolio-filter" type="button" data-target="brand-identity" data-filter="branding" aria-label="Branding" aria-pressed="false">Branding</button>
+    <button class="portfolio-filter" type="button" data-target="marketing-design" data-filter="marketing" aria-label="Marketing" aria-pressed="false">Marketing</button>
+    <button class="portfolio-filter" type="button" data-target="motion-graphics" data-filter="motion" aria-label="Motion" aria-pressed="false">Motion</button>
+    <button class="portfolio-filter" type="button" data-target="packaging-design" data-filter="packaging" aria-label="Packaging" aria-pressed="false">Packaging</button>
+    <button class="portfolio-filter" type="button" data-target="vector-illustration" data-filter="illustration" aria-label="Illustration" aria-pressed="false">Illustration</button>
+    <button class="portfolio-filter" type="button" data-target="game-assets" data-filter="games" aria-label="Games" aria-pressed="false">Games</button>
+    <button class="portfolio-filter" type="button" data-target="3d-design" data-filter="3d" aria-label="3D" aria-pressed="false">3D</button>
+    <button class="portfolio-filter" type="button" data-target="print-design" data-filter="print" aria-label="Print" aria-pressed="false">Print</button>
   </nav>
 
   <div class="content">
@@ -193,6 +195,55 @@
     </div>
   </section>
 
+  <section class="interactive-web-showcase portfolio-filterable" id="interactive-web-design" data-categories="web">
+    <div class="interactive-web-header">
+      <h1>Interactive <span class="highlights">Web Design</span></h1>
+      <p>Four mobile-first digital experiences created for Boying and B Star campaigns.</p>
+    </div>
+
+    <div class="interactive-web-projects">
+      <article class="interactive-web-project">
+        <h2>Boying Fortune</h2>
+        <div class="interactive-phone-frame">
+          <a class="interactive-phone-screen" href="https://online-business-card-seven.vercel.app/boyingfortune.html"
+            target="_blank" rel="noopener noreferrer" aria-label="Open Boying Fortune">
+            <img src="./img/interactive-boying-fortune.png" alt="Boying Fortune homepage preview" loading="lazy">
+          </a>
+        </div>
+      </article>
+
+      <article class="interactive-web-project">
+        <h2>Boying Game</h2>
+        <div class="interactive-phone-frame">
+          <a class="interactive-phone-screen" href="https://online-business-card-seven.vercel.app/boyinggame.html"
+            target="_blank" rel="noopener noreferrer" aria-label="Open Boying Game">
+            <img src="./img/interactive-boying-game.png" alt="Boying Game homepage preview" loading="lazy">
+          </a>
+        </div>
+      </article>
+
+      <article class="interactive-web-project">
+        <h2>B Star Fortune</h2>
+        <div class="interactive-phone-frame">
+          <a class="interactive-phone-screen" href="https://online-business-card-seven.vercel.app/bstarfortune.html"
+            target="_blank" rel="noopener noreferrer" aria-label="Open B Star Fortune">
+            <img src="./img/interactive-bstar-fortune.png" alt="B Star Fortune homepage preview" loading="lazy">
+          </a>
+        </div>
+      </article>
+
+      <article class="interactive-web-project">
+        <h2>B Star Gold</h2>
+        <div class="interactive-phone-frame">
+          <a class="interactive-phone-screen" href="https://online-business-card-seven.vercel.app/bstargold.html"
+            target="_blank" rel="noopener noreferrer" aria-label="Open B Star Gold">
+            <img src="./img/interactive-bstar-gold.png" alt="B Star Gold homepage preview" loading="lazy">
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- VECTOR GRAPICS-->
   <section class="vector portfolio-filterable" id="vector-illustration" data-categories="illustration">
     <div class="vector-container">
@@ -308,7 +359,7 @@
   </section>
 
   <!-- Design Assets-->
-  <section class="vector portfolio-filterable" id="game-assets" data-categories="illustration motion">
+  <section class="vector portfolio-filterable" id="game-assets" data-categories="games illustration motion">
     <div class="vector-container">
       <div class="vector-title">
         <h1>Game <span class="highlights">Assets</span></h1>
@@ -407,7 +458,7 @@
   </section>
 
   <!-- PRINTED MATERIALS-->
-  <section class="vector portfolio-filterable" id="print-design" data-categories="marketing">
+  <section class="vector portfolio-filterable" id="print-design" data-categories="marketing print">
     <div class="vector-container">
       <div class="vector-title">
         <h1><span class="highlights">Print</span> Design</h1>
@@ -576,20 +627,20 @@
     });
 
     const filterButtons = document.querySelectorAll(".portfolio-filter");
-    const portfolioSections = document.querySelectorAll(".portfolio-filterable");
 
     filterButtons.forEach(button => {
       button.addEventListener("click", () => {
-        const selectedFilter = button.dataset.filter;
+        const targetSection = document.getElementById(button.dataset.target);
+        if (!targetSection) {
+          console.error(`Portfolio filter target not found: ${button.dataset.target}`);
+          return;
+        }
 
         filterButtons.forEach(filterButton => {
           filterButton.setAttribute("aria-pressed", String(filterButton === button));
         });
 
-        portfolioSections.forEach(section => {
-          const categories = section.dataset.categories.split(/\s+/);
-          section.hidden = selectedFilter !== "all" && !categories.includes(selectedFilter);
-        });
+        targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
   </script>
