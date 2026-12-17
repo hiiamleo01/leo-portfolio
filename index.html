@@ -29,8 +29,22 @@
     <!-- Right Nav -->
     <ul class="nav-links right">
         <li class="hide-nav"><a href="index.html" class="active">Home</a></li>
-        <li class="hide-nav"><a href="portfolio.html">Portfolio</a></li>
-        <a href="./docs/Leoben-G.-Lucero-Resume.pdf" download>Resume</a></li>
+        <li class="hide-nav portfolio-menu-item">
+          <a href="portfolio.html">Portfolio</a>
+          <ul class="portfolio-submenu" aria-label="Portfolio sections">
+            <li><a href="portfolio.html#web-designs">Web &amp; UI Design</a></li>
+            <li><a href="portfolio.html#interactive-web-design">Interactive Web Design</a></li>
+            <li><a href="portfolio.html#brand-identity">Branding</a></li>
+            <li><a href="portfolio.html#marketing-design">Marketing</a></li>
+            <li><a href="portfolio.html#motion-graphics">Motion Graphics</a></li>
+            <li><a href="portfolio.html#packaging-design">Packaging</a></li>
+            <li><a href="portfolio.html#vector-illustration">Illustration</a></li>
+            <li><a href="portfolio.html#game-assets">Games</a></li>
+            <li><a href="portfolio.html#3d-design">3D Design</a></li>
+            <li><a href="portfolio.html#print-design">Print Design</a></li>
+          </ul>
+        </li>
+        <li><a href="./docs/Leoben-G.-Lucero-Resume.pdf" download>Resume</a></li>
         <li><a href="#contact">Contact</a></li>
 
     </ul>
@@ -321,8 +335,8 @@
 
   <section class="out contact-section" id="contact">
     <h1>Contact</h1>
-    <p class="contact-prompt">Have an Awesome Project Idea?</p>
-    <h2><span class="highlights">Let’s Discuss</span></h2>
+    <p class="contact-prompt">Have a Project in Mind?</p>
+    <h2><span class="highlights">Let's Discuss Your Project</span></h2>
     <div class="contact-details">
       <a class="contact-item" href="tel:09949159069">
         <i class="fa-solid fa-phone" aria-hidden="true"></i>
@@ -339,11 +353,11 @@
    <div class="footer index-footer">
     <div class="footer-top">
           <div class="footer-left">
-          <h1>Let’s <span class="highlights">Connect</span> there.</h1>
+          <h1>Let's <span class="highlights">Connect</span></h1>
       </div>
       <div class="footer-right">
         <div class="services-cta-3">
-          <a href="./docs/Leoben-G.-Lucero-Resume.pdf" class="services-btn-yellow-black">Check My Resume</a>
+          <a href="./docs/Leoben-G.-Lucero-Resume.pdf" class="services-btn-yellow-black">View My Résumé</a>
         </div>
       </div>
     </div>
@@ -406,6 +420,14 @@
 
   hamburger.addEventListener('click', () => {
     navs.forEach(nav => nav.classList.toggle('active'));
+  });
+
+  navs.forEach(nav => {
+    nav.addEventListener('click', event => {
+      if (event.target instanceof Element && event.target.closest('a')) {
+        navs.forEach(menu => menu.classList.remove('active'));
+      }
+    });
   });
 </script>
 

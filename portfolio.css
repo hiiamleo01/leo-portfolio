@@ -1088,6 +1088,43 @@ p {
     display: flex;
   }
 
+  .nav-links.active.left {
+    display: none;
+  }
+
+  .nav-links.active.right {
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+  }
+
+  .nav-links.active.right > .hide-nav {
+    display: block;
+  }
+
+  .nav-links.active.right > .portfolio-menu-item {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-links.active.right .portfolio-submenu {
+    display: flex;
+    width: min(100%, 300px);
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links.active.right .portfolio-submenu a {
+    color: #444;
+    font-size: 13px;
+    font-weight: 400;
+    text-align: center;
+  }
+
   .nav-links a.active {
     color: #faa206;
     font-weight: 700;

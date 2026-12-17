@@ -31,8 +31,22 @@
     <!-- Right Nav -->
     <ul class="nav-links right">
       <li class="hide-nav"><a href="index.html">Home</a></li>
-      <li class="hide-nav"><a href="portfolio.html" class="active">Portfolio</a></li>
-      <a href="./docs/Leoben-G.-Lucero-Resume.pdf" download>Resume</a></li>
+      <li class="hide-nav portfolio-menu-item">
+        <a href="portfolio.html" class="active">Portfolio</a>
+        <ul class="portfolio-submenu" aria-label="Portfolio sections">
+          <li><a href="portfolio.html#web-designs">Web &amp; UI Design</a></li>
+          <li><a href="portfolio.html#interactive-web-design">Interactive Web Design</a></li>
+          <li><a href="portfolio.html#brand-identity">Branding</a></li>
+          <li><a href="portfolio.html#marketing-design">Marketing</a></li>
+          <li><a href="portfolio.html#motion-graphics">Motion Graphics</a></li>
+          <li><a href="portfolio.html#packaging-design">Packaging</a></li>
+          <li><a href="portfolio.html#vector-illustration">Illustration</a></li>
+          <li><a href="portfolio.html#game-assets">Games</a></li>
+          <li><a href="portfolio.html#3d-design">3D Design</a></li>
+          <li><a href="portfolio.html#print-design">Print Design</a></li>
+        </ul>
+      </li>
+      <li><a href="./docs/Leoben-G.-Lucero-Resume.pdf" download>Resume</a></li>
       <li><a href="#contact">Contact</a></li>
 
     </ul>
@@ -198,7 +212,7 @@
   <section class="interactive-web-showcase portfolio-filterable" id="interactive-web-design" data-categories="web">
     <div class="interactive-web-header">
       <h1>Interactive <span class="highlights">Web Design</span></h1>
-      <p>Four mobile-first digital experiences created for Boying and B Star campaigns.</p>
+      <p>A collection of mobile-first interactive experiences created for BOYING and BSTAR campaigns, combining interface design, animation, and front-end development to deliver engaging digital experiences.</p>
     </div>
 
     <div class="interactive-web-projects">
@@ -535,7 +549,7 @@
   <div class="footer" id="contact">
     <div class="footer-top">
       <div class="footer-left">
-        <h1>See <span class="highlights">more</span> of my works.</h1>
+        <h1>Explore <span class="highlights">More</span> Projects</h1>
       </div>
       <div class="footer-right">
         <div class="services-cta-3">
@@ -624,6 +638,14 @@
 
     hamburger.addEventListener('click', () => {
       navs.forEach(nav => nav.classList.toggle('active'));
+    });
+
+    navs.forEach(nav => {
+      nav.addEventListener('click', event => {
+        if (event.target instanceof Element && event.target.closest('a')) {
+          navs.forEach(menu => menu.classList.remove('active'));
+        }
+      });
     });
 
     const filterButtons = document.querySelectorAll(".portfolio-filter");
